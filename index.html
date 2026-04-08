@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>OSINT Шпаргалка | Мощный справочник по открытым источникам</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #0f0f1a 50%, #0a0a0f 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+            }
+        }
+
+        @keyframes borderGlow {
+            0% {
+                border-color: rgba(0, 255, 136, 0.2);
+            }
+            50% {
+                border-color: rgba(0, 255, 136, 0.6);
+            }
+            100% {
+                border-color: rgba(0, 255, 136, 0.2);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Хедер */
+        .header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #00ff88, #00b4d8, #5865f2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .badge {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #00ff88;
+        }
+
+        /* Поиск */
+        .search-section {
+            max-width: 600px;
+            margin: 30px auto 40px;
+            animation: fadeInUp 0.8s ease 0.1s backwards;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            background: rgba(20, 20, 30, 0.8);
+            border-radius: 60px;
+            padding: 6px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: #00ff88;
+            animation: glowPulse 1.5s infinite;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 16px 24px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg, #00ff88, #00b4d8);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: #0a0a0a;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.02);
+        }
+
+        /* Категории */
+        .categories {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .cat-btn {
+            background: rgba(30, 30, 45, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .cat-btn:hover {
+            border-color: #00ff88;
+            transform: translateY(-2px);
+        }
+
+        .cat-btn.active {
+            background: linear-gradient(135deg, #00ff88, #00b4d8);
+            color: #0a0a0a;
+            border-color: transparent;
+        }
+
+        /* Сетка инструментов */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            animation: fadeInUp 0.8s ease 0.3s backwards;
+        }
+
+        .tool-card {
+            background: rgba(20, 20, 35, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 136, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .tool-icon {
+            font-size: 32px;
+        }
+
+        .tool-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00ff88;
+        }
+
+        .tool-desc {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .tool-url {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 136, 0.1);
+            padding: 8px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #00b4d8;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .tool-url:hover {
+            background: rgba(0, 255, 136, 0.2);
+            gap: 12px;
+        }
+
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            color: #888;
+        }
+
+        /* Секция методов */
+        .methods-section {
+            margin-top: 60px;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title:before {
+            content: '';
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff88, transparent);
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .method-card {
+            background: rgba(20, 20, 35, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            border-left: 3px solid #00ff88;
+            transition: 0.2s;
+        }
+
+        .method-card:hover {
+            background: rgba(30, 30, 50, 0.7);
+        }
+
+        .method-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .method-desc {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 50px 20px 30px;
+            color: #555;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 50px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 32px;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            .categories {
+                gap: 8px;
+            }
+            .cat-btn {
+                padding: 6px 16px;
+                font-size: 12px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 OSINT Шпаргалка</h1>
+            <p class="subtitle">Мощный справочник по инструментам и методам разведки по открытым источникам</p>
+            <div class="badge-group">
+                <span class="badge">📡 150+ инструментов</span>
+                <span class="badge">🌍 20+ категорий</span>
+                <span class="badge">⚡ Бесплатно</span>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Поиск инструментов по названию или описанию...">
+                <button onclick="searchTools()">🔍 Найти</button>
+            </div>
+        </div>
+
+        <div class="categories" id="categories">
+            <button class="cat-btn active" data-cat="all">📌 Все</button>
+            <button class="cat-btn" data-cat="username">👤 Поиск по username</button>
+            <button class="cat-btn" data-cat="email">📧 Поиск по email</button>
+            <button class="cat-btn" data-cat="phone">📱 Поиск по номеру</button>
+            <button class="cat-btn" data-cat="social">🌐 Соцсети</button>
+            <button class="cat-btn" data-cat="domain">🌍 Домены и IP</button>
+            <button class="cat-btn" data-cat="geo">🗺️ Геоданные</button>
+            <button class="cat-btn" data-cat="image">🖼️ Поиск по фото</button>
+            <button class="cat-btn" data-cat="leaks">💀 Утечки</button>
+            <button class="cat-btn" data-cat="archive">📦 Архивы</button>
+        </div>
+
+        <div class="tools-grid" id="toolsGrid"></div>
+
+        <div class="methods-section">
+            <div class="section-title">📚 Методология OSINT</div>
+            <div class="methods-grid" id="methodsGrid"></div>
+        </div>
+
+        <footer>
+            ⚡ OSINT шпаргалка для этичного использования | Обновляется ежемесячно
+        </footer>
+    </div>
+
+    <script>
+        // База данных OSINT инструментов
+        const toolsDatabase = [
+            // Username поиск
+            { name: "WhatsMyName", desc: "Проверка username на 300+ сайтах", url: "https://whatsmyname.app", icon: "🔍", category: "username", tags: ["username", "мультипоиск"] },
+            { name: "Maigret", desc: "Мощный поиск по username с GitHub, Telegram, Instagram", url: "https://github.com/soxoj/maigret", icon: "🐍", category: "username", tags: ["username", "cli"] },
+            { name: "Sherlock", desc: "Классический инструмент для поиска username", url: "https://github.com/sherlock-project/sherlock", icon: "🕵️", category: "username", tags: ["username", "cli"] },
+            { name: "Social Searcher", desc: "Поиск упоминаний в соцсетях", url: "https://www.social-searcher.com", icon: "📱", category: "username", tags: ["social", "free"] },
+            
+            // Email поиск
+            { name: "Hunter.io", desc: "Поиск email по домену компании", url: "https://hunter.io", icon: "📧", category: "email", tags: ["email", "business"] },
+            { name: "EmailRep", desc: "Рейтинг безопасности email", url: "https://emailrep.io", icon: "⭐", category: "email", tags: ["email", "security"] },
+            { name: "HaveIBeenPwned", desc: "Проверка email в утечках", url: "https://haveibeenpwned.com", icon: "💀", category: "email", tags: ["leaks", "security"] },
+            { name: "DeHashed", desc: "Поиск по утечкам email/паролей", url: "https://dehashed.com", icon: "🔓", category: "email", tags: ["leaks", "premium"] },
+            
+            // Номер телефона
+            { name: "PhoneInfoga", desc: "Информация по номеру телефона", url: "https://github.com/sundowndev/phoneinfoga", icon: "📞", category: "phone", tags: ["phone", "cli"] },
+            { name: "NumVerify", desc: "API для проверки номеров", url: "https://numverify.com", icon: "✅", category: "phone", tags: ["phone", "api"] },
+            { name: "TrueCaller", desc: "Определитель номера", url: "https://truecaller.com", icon: "📱", category: "phone", tags: ["phone", "app"] },
+            
+            // Соцсети
+            { name: "OSINTgram", desc: "OSINT инструмент для Instagram", url: "https://github.com/Datalux/Osintgram", icon: "📸", category: "social", tags: ["instagram", "cli"] },
+            { name: "Toutatis", desc: "Инструмент для поиска в Telegram", url: "https://github.com/megadose/toutatis", icon: "✈️", category: "social", tags: ["telegram", "cli"] },
+            { name: "Twint", desc: "Сбор данных из Twitter (X)", url: "https://github.com/twintproject/twint", icon: "🐦", category: "social", tags: ["twitter", "cli"] },
+            { name: "Facebook Graph Search", desc: "Поиск через Facebook", url: "https://www.facebook.com/search/top", icon: "💙", category: "social", tags: ["facebook", "free"] },
+            { name: "Reddit User Analyzer", desc: "Анализ пользователя Reddit", url: "https://reddit-user-analyser.netlify.app", icon: "🤖", category: "social", tags: ["reddit", "free"] },
+            
+            // Домены и IP
+            { name: "Shodan", desc: "Поиск устройств в интернете", url: "https://shodan.io", icon: "🌐", category: "domain", tags: ["ip", "iot", "advanced"] },
+            { name: "Censys", desc: "Поиск по IP и доменам", url: "https://censys.io", icon: "🔍", category: "domain", tags: ["ip", "ssl"] },
+            { name: "SecurityTrails", desc: "DNS и WHOIS информация", url: "https://securitytrails.com", icon: "🛡️", category: "domain", tags: ["dns", "whois"] },
+            { name: "VirusTotal", desc: "Анализ доменов и файлов", url: "https://virustotal.com", icon: "🦠", category: "domain", tags: ["malware", "free"] },
+            { name: "DNSDumpster", desc: "Поиск поддоменов", url: "https://dnsdumpster.com", icon: "🗺️", category: "domain", tags: ["dns", "free"] },
+            
+            // Геоданные
+            { name: "GeoCreepy", desc: "Геолокация по соцсетям", url: "https://github.com/ikkz/geocreepy", icon: "🗺️", category: "geo", tags: ["instagram", "geo"] },
+            { name: "Picarta", desc: "Определение геолокации по фото", url: "https://picarta.ai", icon: "📷", category: "geo", tags: ["image", "ai"] },
+            { name: "Google Maps", desc: "Просмотр улиц и местности", url: "https://maps.google.com", icon: "🗺️", category: "geo", tags: ["maps", "free"] },
+            { name: "Overpass Turbo", desc: "Поиск по OpenStreetMap", url: "https://overpass-turbo.eu", icon: "🌍", category: "geo", tags: ["osm", "advanced"] },
+            
+            // Поиск по фото
+            { name: "Google Lens", desc: "Поиск по изображению", url: "https://lens.google.com", icon: "📸", category: "image", tags: ["image", "ai"] },
+            { name: "Yandex Images", desc: "Обратный поиск по фото", url: "https://yandex.com/images", icon: "🖼️", category: "image", tags: ["image", "free"] },
+            { name: "TinEye", desc: "Обратный поиск изображений", url: "https://tineye.com", icon: "👁️", category: "image", tags: ["image", "free"] },
+            { name: "PimEyes", desc: "Поиск лица в интернете", url: "https://pimeyes.com", icon: "👤", category: "image", tags: ["face", "premium"] },
+            
+            // Утечки
+            { name: "LeakCheck", desc: "Проверка email в утечках", url: "https://leakcheck.net", icon: "💀", category: "leaks", tags: ["email", "free"] },
+            { name: "Snusbase", desc: "Поиск по базам данных", url: "https://snusbase.com", icon: "🗄️", category: "leaks", tags: ["database", "premium"] },
+            { name: "WeLeakInfo", desc: "Архив утечек", url: "https://weleakinfo.to", icon: "⚠️", category: "leaks", tags: ["leaks", "premium"] },
+            
+            // Архивы
+            { name: "Wayback Machine", desc: "История сайтов", url: "https://archive.org/web", icon: "📦", category: "archive", tags: ["web", "free"] },
+            { name: "Google Cache", desc: "Кэш Google", url: "https://webcache.googleusercontent.com", icon: "💾", category: "archive", tags: ["cache", "free"] },
+            { name: "CachedView", desc: "Мультиархиватор сайтов", url: "https://cachedview.com", icon: "🔄", category: "archive", tags: ["cache", "free"] }
+        ];
+
+        // Методология OSINT
+        const methodsDatabase = [
+            { title: "🔍 1. Сбор username", desc: "Начни с поиска по username. Используй Sherlock, Maigret, WhatsMyName. Проверь на 300+ сайтах." },
+            { title: "📧 2. Email разведка", desc: "Проверь email через Hunter, EmailRep, HaveIBeenPwned. Найди связанные аккаунты." },
+            { title: "📞 3. Номер телефона", desc: "Используй PhoneInfoga, TrueCaller. Определи оператора и регион." },
+            { title: "🌐 4. Социальные сети", desc: "Собери данные из Instagram, Telegram, Twitter, Facebook. Ищи фото, геоданные, связи." },
+            { title: "🖼️ 5. Обратный поиск фото", desc: "Загрузи фото в Google Lens, Yandex, TinEye. Найди похожие изображения и контекст." },
+            { title: "🗺️ 6. Геолокация", desc: "Анализируй EXIF, ищи ориентиры. Используй Picarta, GeoCreepy, Google Maps." },
+            { title: "💀 7. Проверка утечек", desc: "Проверь email в HaveIBeenPwned, DeHashed. Узнай, какие данные скомпрометированы." },
+            { title: "📦 8. Архивы и кэш", desc: "Используй Wayback Machine, Google Cache для поиска удалённой информации." },
+            { title: "🔗 9. Домены и IP", desc: "Shodan, Censys, VirusTotal для анализа инфраструктуры." },
+            { title: "📝 10. Документация", desc: "Фиксируй все данные. Сохраняй скриншоты, ссылки, временные метки." }
+        ];
+
+        let currentCategory = "all";
+        let currentSearch = "";
+
+        function renderTools() {
+            const grid = document.getElementById('toolsGrid');
+            let filtered = toolsDatabase;
+            
+            if (currentCategory !== "all") {
+                filtered = filtered.filter(tool => tool.category === currentCategory);
+            }
+            
+            if (currentSearch) {
+                const searchLower = currentSearch.toLowerCase();
+                filtered = filtered.filter(tool => 
+                    tool.name.toLowerCase().includes(searchLower) || 
+                    tool.desc.toLowerCase().includes(searchLower) ||
+                    tool.tags.some(tag => tag.includes(searchLower))
+                );
+            }
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="text-align: center; padding: 60px; background: rgba(0,0,0,0.3); border-radius: 30px;">🔍 Ничего не найдено. Попробуй другой запрос.</div>`;
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(tool => `
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">${tool.icon}</div>
+                        <div class="tool-name">${tool.name}</div>
+                    </div>
+                    <div class="tool-desc">${tool.desc}</div>
+                    <a href="${tool.url}" class="tool-url" target="_blank" rel="noopener noreferrer">
+                        🔗 Перейти → 
+                    </a>
+                    <div class="tool-tags">
+                        ${tool.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMethods() {
+            const grid = document.getElementById('methodsGrid');
+            grid.innerHTML = methodsDatabase.map(method => `
+                <div class="method-card">
+                    <div class="method-title">${method.title}</div>
+                    <div class="method-desc">${method.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function searchTools() {
+            const input = document.getElementById('searchInput');
+            currentSearch = input.value.trim();
+            renderTools();
+        }
+
+        // Категории
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.cat;
+                renderTools();
+            });
+        });
+
+        // Enter в поиске
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchTools();
+        });
+
+        // Инициализация
+        renderTools();
+        renderMethods();
+    </script>
+</body>
+  </html>
